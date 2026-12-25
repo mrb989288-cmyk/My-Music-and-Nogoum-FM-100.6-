@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Music and Nogoum FM 100.6</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ملف الرموز مدمج ليعمل الموقع بفتحه مباشرة -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-head" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13" width="4" height="7" rx="2"/><rect x="18" y="13" width="4" height="7" rx="2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="15" r="3"/><path d="M6 20h12"/><path d="M4 9l15-4"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 6a3 3 0 0 1 0 6"/><path d="M18 20c0-2-1-3.5-3-4.4"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4h3v16H4zM9 4h3v16H9z"/><path d="M14.6 4.6l3.2-.9 2.5 15.6-3.2.9z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM16 5v14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 21 21"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7.8 11 16.2 7M7.8 13l8.4 4"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-like" viewBox="0 0 24 24"><path d="M7 10v10H4V10zM7 10l4-7 1.5.7a2 2 0 0 1 1 2.4L12.6 9H18a2 2 0 0 1 2 2.4l-1.3 6A2 2 0 0 1 16.8 20H7"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></symbol>
+  <symbol id="i-story" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-forum" viewBox="0 0 24 24"><path d="M3 6h12v7H8L3 16z"/><path d="M18 8h3v8h-2v3l-3-3h-3"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M8 9l4-4 4 4"/><path d="M5 16v3h14v-3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-ad" viewBox="0 0 24 24"><path d="M3 10l14-5v14L3 14z"/><path d="M3 10v4M20 8v8"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- ================= صفحة البداية ================= -->
+<section id="landing" class="landing">
+  <div class="landing-inner">
+    <div class="logo-card">
+      <svg class="logo-art" viewBox="0 0 320 190" aria-hidden="true">
+        <defs>
+          <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9d7ff"/><stop offset="1" stop-color="#6f80d0"/>
+          </linearGradient>
+          <linearGradient id="gStar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e6bcff"/><stop offset=".55" stop-color="#8a3bff"/><stop offset="1" stop-color="#4a1f9c"/>
+          </linearGradient>
+          <linearGradient id="gWave" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7ee6ff"/><stop offset="1" stop-color="#1f8ff5"/>
+          </linearGradient>
+          <radialGradient id="gGlow">
+            <stop offset="0" stop-color="#ffb84d" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#ffb84d" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="160" cy="62" rx="64" ry="58" fill="url(#gGlow)"/>
+        <path d="M60 120 A98 98 0 0 1 260 120" fill="none" stroke="url(#gMetal)" stroke-width="15" stroke-linecap="round"/>
+        <g fill="url(#gWave)">
+          <rect x="107" y="115" width="10" height="26" rx="5"/>
+          <rect x="121" y="106" width="10" height="44" rx="5"/>
+          <rect x="135" y="97"  width="10" height="62" rx="5"/>
+          <rect x="149" y="88"  width="10" height="80" rx="5"/>
+          <rect x="161" y="88"  width="10" height="80" rx="5"/>
+          <rect x="175" y="97"  width="10" height="62" rx="5"/>
+          <rect x="189" y="106" width="10" height="44" rx="5"/>
+          <rect x="203" y="115" width="10" height="26" rx="5"/>
+        </g>
+        <polygon fill="url(#gStar)"
+          points="160,24 169.4,49.1 196.1,50.3 175.2,66.9 182.3,92.7 160,78 137.7,92.7 144.8,66.9 123.9,50.3 150.6,49.1"/>
+        <ellipse cx="46"  cy="128" rx="28" ry="46" fill="url(#gMetal)"/>
+        <ellipse cx="58"  cy="128" rx="15" ry="35" fill="#0e1c46"/>
+        <ellipse cx="274" cy="128" rx="28" ry="46" fill="url(#gMetal)"/>
+        <ellipse cx="262" cy="128" rx="15" ry="35" fill="#0e1c46"/>
+      </svg>
+      <div class="logo-type">
+        <div class="lt1">My Music</div>
+        <div class="lt2">and</div>
+        <div class="lt3">Nogoum FM</div>
+        <div class="lt4">100.6</div>
+      </div>
+    </div>
+
+    <div class="landing-copy">
+      <p class="eyebrow">منصة موسيقية واجتماعية</p>
+      <h1>استمع، أنشئ، وتفاعل — كل شيء في مكان واحد</h1>
+      <p class="lead">
+        بث مباشر من نجوم إف إم 100.6، مكتبة موسيقية وقوائم تشغيل، ومجتمع تفاعلي متكامل:
+        قصص وريلز ومنشورات قابلة للتعديل بالذكاء الاصطناعي، منتديات، وقسم لإنشاء القنوات وتحقيق الدخل.
+      </p>
+      <div class="cta">
+        <button class="btn primary" id="btn-enter"><svg class="ic"><use href="#i-play"/></svg>ابدأ الاستماع الآن</button>
+        <button class="btn" id="btn-creators"><svg class="ic"><use href="#i-mic"/></svg>تصفّح صنّاع المحتوى</button>
+      </div>
+      <ul class="chips">
+        <li><svg class="ic"><use href="#i-radio"/></svg>بث مباشر 100.6</li>
+        <li><svg class="ic"><use href="#i-library"/></svg>مكتبة أصوات</li>
+        <li><svg class="ic"><use href="#i-video"/></svg>ريلز وقصص</li>
+        <li><svg class="ic"><use href="#i-coin"/></svg>قنوات وتحقيق دخل</li>
+        <li><svg class="ic"><use href="#i-forum"/></svg>منتديات</li>
+        <li><svg class="ic"><use href="#i-ad"/></svg>إعلانات</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= الموقع ================= -->
+<div id="app" hidden>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><svg class="ic"><use href="#i-head"/></svg></span>
+      <span>My Music &amp; Nogoum FM</span>
+    </div>
+
+    <nav class="mainnav" id="mainnav">
+      <button class="active" data-view="home">الرئيسية</button>
+      <button data-view="radio">الراديو المباشر</button>
+      <button data-view="music">الموسيقى</button>
+      <button data-view="community">المجتمع</button>
+      <button data-view="creators">صناع المحتوى</button>
+      <button data-view="forums">المنتديات</button>
+      <button data-view="ads">الإعلانات</button>
+    </nav>
+
+    <label class="search">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input type="text" placeholder="ابحث عن أغنية أو قناة أو فنان...">
+    </label>
+
+    <span class="badge-live">مباشر</span>
+    <button class="iconbtn" title="الإشعارات"><svg class="ic"><use href="#i-bell"/></svg></button>
+    <div class="user">
+      <div class="avatar">أك</div>
+      <div>
+        <div class="uname">أحمد كريم</div>
+        <div class="uplan">Premium</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout" id="layout" data-view="home">
+
+    <!-- ===== المكتبة (يمين) ===== -->
+    <aside class="side side-library">
+      <div class="card">
+        <h3><svg class="ic"><use href="#i-library"/></svg>المكتبة</h3>
+        <a class="row" href="#" data-open="import"><svg class="ic"><use href="#i-plus"/></svg>قوائم التشغيل</a>
+        <a class="row" href="#"><svg class="ic"><use href="#i-heart"/></svg>المفضلة</a>
+        <a class="row" href="#"><svg class="ic"><use href="#i-video"/></svg>البرامج المسجلة</a>
+      </div>
+
+      <div class="card">
+        <h3><svg class="ic"><use href="#i-users"/></svg>مجتمعك للآن</h3>
+        <a class="row" href="#"><svg class="ic"><use href="#i-music"/></svg>أغاني الأسبوع</a>
+        <a class="row" href="#" data-go="radio"><svg class="ic"><use href="#i-radio"/></svg>البث المباشر</a>
+        <a class="row" href="#"><svg class="ic"><use href="#i-like"/></svg>أشهر 50 أغنية</a>
+        <a class="row" href="#"><svg class="ic"><use href="#i-story"/></svg>الاستماع لاحقاً</a>
+      </div>
+
+      <div class="card">
+        <h3><svg class="ic"><use href="#i-upload"/></svg>جلب إلى My Music</h3>
+        <p class="hint">استورد قوائم التشغيل والملفات الصوتية من مصادرك إلى مكتبتك.</p>
+        <button class="btn sm primary" data-open="import">استيراد الآن</button>
+        <ul class="mini-list" id="library-imports"></ul>
+      </div>
+    </aside>
+
+    <!-- ===== المحتوى ===== -->
+    <div class="viewport">
+
+      <!-- الرئيسية -->
+      <section class="view" id="view-home">
+        <div class="live-banner">
+          <div class="lb-text">
+            <div class="onair"><span class="dot"></span>البث المباشر الآن</div>
+            <h2>برنامج نجوم على الهوا</h2>
+            <div class="host">مع كريم الحميدي</div>
+            <div class="listeners"><svg class="ic"><use href="#i-users"/></svg>32.4K مستمع الآن</div>
+          </div>
+          <div class="lb-art">🎙️</div>
+          <button class="btn live"><svg class="ic"><use href="#i-play"/></svg>استمع الآن</button>
+        </div>
+
+        <h3 class="sec-title">أحدث الإصدارات وقوائم الموسيقى</h3>
+        <div class="grid-cards">
+          <article class="media">
+            <div class="thumb" style="background:linear-gradient(150deg,#1f7ae0,#6fd4ff)">🏖️</div>
+            <div class="meta"><b>هيتس الصيف</b><span>309 مستمع</span></div>
+            <button class="play"><svg class="ic"><use href="#i-play"/></svg></button>
+            <span class="tag-live">مباشر</span>
+          </article>
+          <article class="media">
+            <div class="thumb" style="background:linear-gradient(150deg,#5b3df5,#1e2d7a)">🎻</div>
+            <div class="meta"><b>روائع الطرب</b><span>350 مستمع</span></div>
+            <button class="play"><svg class="ic"><use href="#i-play"/></svg></button>
+          </article>
+          <article class="media">
+            <div class="thumb" style="background:linear-gradient(150deg,#a855f7,#3b1a7a)">🎧</div>
+            <div class="meta"><b>Mixs 2s</b><span>220 مستمع</span></div>
+            <button class="play"><svg class="ic"><use href="#i-play"/></svg></button>
+          </article>
+          <article class="media">
+            <div class="thumb" style="background:linear-gradient(150deg,#0ea5e9,#1d3c8f)">🎹</div>
+            <div class="meta"><b>موسيقى 26 ترند</b><span>520 مستمع</span></div>
+            <button class="play"><svg class="ic"><use href="#i-play"/></svg></button>
+          </article>
+        </div>
+
+        <h3 class="sec-title">قنوات صناع المحتوى والبرامج</h3>
+        <div class="grid-cards" id="home-channels">
+          <article class="chan">
+            <div class="chan-head">
+              <div class="avatar lg">يح</div>
+              <div><b>يوسف الحسيني</b><span>حديث الموسيقى العربية</span></div>
+            </div>
+            <div class="chan-foot"><span class="pill"><svg class="ic"><use href="#i-users"/></svg>125K</span><button class="btn sm">متابعة</button></div>
+          </article>
+          <article class="chan">
+            <div class="chan-head">
+              <div class="avatar lg">من</div>
+              <div><b>ميكس نجوم</b><span>توب الموسيقى العربية</span></div>
+            </div>
+            <div class="chan-foot"><span class="pill"><svg class="ic"><use href="#i-users"/></svg>82K</span><button class="btn sm">متابعة</button></div>
+          </article>
+          <article class="chan">
+            <div class="chan-head">
+              <div class="avatar lg">بإ</div>
+              <div><b>برنامج في الاستوديو</b><span>لقاءات مع صناع المحتوى</span></div>
+            </div>
+            <div class="chan-foot"><span class="pill"><svg class="ic"><use href="#i-users"/></svg>40K</span><button class="btn sm">متابعة</button></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- الراديو -->
+      <section class="view" id="view-radio" hidden>
+        <div class="live-banner">
+          <div class="lb-text">
+            <div class="onair"><span class="dot"></span>على الهواء</div>
+            <h2>نجوم إف إم 100.6</h2>
+            <div class="host">برنامج نجوم على الهوا مع كريم الحميدي</div>
+            <div class="listeners"><svg class="ic"><use href="#i-users"/></svg>32.4K مستمع الآن</div>
+          </div>
+          <button class="btn live"><svg class="ic"><use href="#i-play"/></svg>استمع للبث</button>
+        </div>
+        <h3 class="sec-title">جدول البرامج</h3>
+        <ul class="list">
+          <li><span class="time">15:00</span><b>برنامج في الاستوديو</b><span>Nogoum FM 100.6</span></li>
+          <li><span class="time">16:00</span><b>برنامج على الهوا</b><span>Nogoum FM 100.6</span></li>
+          <li><span class="time">18:00</span><b>برنامج نجوم على الهوا</b><span>Nogoum FM 100.6</span></li>
+        </ul>
+      </section>
+
+      <!-- الموسيقى -->
+      <section class="view" id="view-music" hidden>
+        <h3 class="sec-title">الموسيقى والقوائم</h3>
+        <div class="grid-cards">
+          <article class="media">
+            <div class="thumb" style="background:linear-gradient(150deg,#1f7ae0,#6fd4ff)">🎵</div>
+            <div class="meta"><b>قائمة الأسبوع</b><span>تحديث كل يوم</span></div>
+            <button class="play"><svg class="ic"><use href="#i-play"/></svg></button>
+          </article>
+          <article class="media">
+            <div class="thumb" style="background:linear-gradient(150deg,#5b3df5,#1e2d7a)">🎷</div>
+            <div class="meta"><b>طرب أصيل</b><span>مختارات</span></div>
+            <button class="play"><svg class="ic"><use href="#i-play"/></svg></button>
+          </article>
+          <article class="media">
+            <div class="thumb" style="background:linear-gradient(150deg,#0ea5e9,#1d3c8f)">🎼</div>
+            <div class="meta"><b>موسيقى هادئة</b><span>للاستماع والدراسة</span></div>
+            <button class="play"><svg class="ic"><use href="#i-play"/></svg></button>
+          </article>
+        </div>
+        <div class="card cta-card">
+          <h3><svg class="ic"><use href="#i-upload"/></svg>أضف موسيقاك إلى My Music</h3>
+          <p class="hint">استورد قائمة تشغيل برابط، أو ارفع ملفاً صوتياً، أو انسخ أغنية من قنوات صناع المحتوى.</p>
+          <button class="btn primary" data-open="import"><svg class="ic"><use href="#i-plus"/></svg>جلب إلى My Music</button>
+        </div>
+      </section>
+
+      <!-- المجتمع -->
+      <section class="view" id="view-community" hidden>
+        <div class="story-bar">
+          <button class="story add" id="btn-add-story"><span class="ring"><svg class="ic"><use href="#i-plus"/></svg></span><span>أضف قصة</span></button>
+          <div class="story-row" id="stories-row">
+            <a class="story" href="#"><span class="ring"><i>س</i></span><span>سارة</span></a>
+            <a class="story" href="#"><span class="ring"><i>م</i></span><span>محمد</span></a>
+            <a class="story" href="#"><span class="ring"><i>ل</i></span><span>ليلى</span></a>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button class="btn primary" data-open="create" data-kind="post"><svg class="ic"><use href="#i-spark"/></svg>إنشاء منشور</button>
+          <button class="btn" data-open="create" data-kind="reel"><svg class="ic"><use href="#i-video"/></svg>إنشاء ريل</button>
+          <button class="btn" data-open="create" data-kind="story"><svg class="ic"><use href="#i-story"/></svg>إنشاء قصة</button>
+          <button class="btn" data-open="forum"><svg class="ic"><use href="#i-forum"/></svg>موضوع منتدى</button>
+        </div>
+
+        <h3 class="sec-title">منشورات المجتمع</h3>
+        <div class="feed" id="feed-list">
+          <article class="post">
+            <header>
+              <div class="avatar">عه</div>
+              <div><b>عمرو دياب</b><span>منذ 19 ساعة</span></div>
+            </header>
+            <p>عمرو حبيب نزل الألبوم الجديد إلى رحوم في التعبئة الثالثة 🎶</p>
+            <div class="post-actions">
+              <button><svg class="ic"><use href="#i-like"/></svg>إعجاب</button>
+              <button><svg class="ic"><use href="#i-comment"/></svg>تعليق</button>
+              <button><svg class="ic"><use href="#i-share"/></svg>مشاركة</button>
+            </div>
+          </article>
+          <article class="post">
+            <header>
+              <div class="avatar">نف</div>
+              <div><b>نجوم إف إم</b><span>منذ 14 ساعة</span></div>
+            </header>
+            <p>عمرو حبيب نزل ألبومه الجديد رحوم في التعبئة الثالثة — اخترنا لكم مختارات اليوم وشاركونا آراءكم.</p>
+            <div class="post-actions">
+              <button><svg class="ic"><use href="#i-like"/></svg>إعجاب</button>
+              <button><svg class="ic"><use href="#i-comment"/></svg>تعليق</button>
+              <button><svg class="ic"><use href="#i-share"/></svg>مشاركة</button>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="sec-title">الريلز</h3>
+        <div class="reels" id="reels-grid">
+          <article class="reel"><div class="reel-vid" style="background:linear-gradient(160deg,#3b2a86,#122a6b)">🎬<button class="play"><svg class="ic"><use href="#i-play"/></svg></button></div><b>لقطات من الاستوديو</b><span>12.4K مشاهدة</span></article>
+          <article class="reel"><div class="reel-vid" style="background:linear-gradient(160deg,#1f7ae0,#0c1a3e)">🎤<button class="play"><svg class="ic"><use href="#i-play"/></svg></button></div><b>أغنية الأسبوع</b><span>8.1K مشاهدة</span></article>
+        </div>
+      </section>
+
+      <!-- صناع المحتوى -->
+      <section class="view" id="view-creators" hidden>
+        <div class="quick-actions">
+          <button class="btn primary" data-open="channel"><svg class="ic"><use href="#i-plus"/></svg>إنشاء قناة</button>
+          <button class="btn" data-open="studio"><svg class="ic"><use href="#i-coin"/></svg>استوديو القناة وتحقيق الدخل</button>
+          <button class="btn" data-go="forums"><svg class="ic"><use href="#i-forum"/></svg>المنتديات</button>
+        </div>
+
+        <h3 class="sec-title">قنوات صناع المحتوى</h3>
+        <div class="grid-cards" id="channels-grid">
+          <article class="chan">
+            <div class="chan-head">
+              <div class="avatar lg">يح</div>
+              <div><b>يوسف الحسيني</b><span>حديث الموسيقى العربية</span></div>
+            </div>
+            <div class="chan-foot"><span class="pill"><svg class="ic"><use href="#i-users"/></svg>125K</span><button class="btn sm">متابعة</button></div>
+          </article>
+          <article class="chan">
+            <div class="chan-head">
+              <div class="avatar lg">من</div>
+              <div><b>ميكس نجوم</b><span>توب الموسيقى العربية</span></div>
+            </div>
+            <div class="chan-foot"><span class="pill"><svg class="ic"><use href="#i-users"/></svg>82K</span><button class="btn sm">متابعة</button></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- المنتديات -->
+      <section class="view" id="view-forums" hidden>
+        <div class="quick-actions">
+          <button class="btn primary" data-open="forum"><svg class="ic"><use href="#i-plus"/></svg>إنشاء موضوع جديد</button>
+        </div>
+        <h3 class="sec-title">أقسام المنتدى</h3>
+        <div class="grid-cards">
+          <article class="chan"><div class="chan-head"><div class="avatar lg">🎵</div><div><b>الموسيقى العربية</b><span>نقاشات الألبومات والقوائم</span></div></div></article>
+          <article class="chan"><div class="chan-head"><div class="avatar lg">🎙️</div><div><b>الراديو والبرامج</b><span>حلقات ومواعيد البث</span></div></div></article>
+          <article class="chan"><div class="chan-head"><div class="avatar lg">💡</div><div><b>صناع المحتوى</b><span>نصائح النمو وتحقيق الدخل</span></div></div></article>
+        </div>
+        <h3 class="sec-title">أحدث المواضيع</h3>
+        <ul class="list" id="forum-list">
+          <li><b>أفضل قائمة تشغيل لهذا الأسبوع؟</b><span>12 مشاركة</span></li>
+          <li><b>كيف أبدأ قناتي الأولى على My Music؟</b><span>27 مشاركة</span></li>
+        </ul>
+      </section>
+
+      <!-- الإعلانات -->
+      <section class="view" id="view-ads" hidden>
+        <div class="quick-actions">
+          <button class="btn primary" data-open="ad"><svg class="ic"><use href="#i-ad"/></svg>إنشاء حملة إعلانية</button>
+        </div>
+        <h3 class="sec-title">حزم الإعلان على المنصة</h3>
+        <div class="grid-cards">
+          <article class="chan"><div class="chan-head"><div class="avatar lg">📻</div><div><b>إعلان صوتي</b><span>يُبث داخل الفواصل الإذاعية</span></div></div></article>
+          <article class="chan"><div class="chan-head"><div class="avatar lg">🎯</div><div><b>إعلان مستهدف</b><span>يظهر داخل مجتمع المستخدمين</span></div></div></article>
+          <article class="chan"><div class="chan-head"><div class="avatar lg">🤝</div><div><b>رعاية قناة</b><span>مع صنّاع محتوى المنصة</span></div></div></article>
+        </div>
+        <h3 class="sec-title">حملاتك</h3>
+        <ul class="list" id="campaign-list">
+          <li><b>حملة إطلاق الألبوم</b><span>نشطة</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ===== منشورات المجتمع (عمود) ===== -->
+    <aside class="side side-feed">
+      <div class="card">
+        <h3><svg class="ic"><use href="#i-comment"/></svg>منشورات المجتمع</h3>
+        <div class="feed small" id="side-feed-list">
+          <article class="post">
+            <header><div class="avatar">عه</div><div><b>عمرو دياب</b><span>منذ 19 ساعة</span></div></header>
+            <p>عمرو حبيب نزل الألبوم الجديد رحوم في التعبئة الثالثة.</p>
+            <div class="post-actions">
+              <button><svg class="ic"><use href="#i-like"/></svg></button>
+              <button><svg class="ic"><use href="#i-comment"/></svg></button>
+              <button><svg class="ic"><use href="#i-share"/></svg></button>
+            </div>
+          </article>
+        </div>
+        <button class="btn sm primary" data-open="create" data-kind="post" style="margin-top:10px;width:100%">إنشاء منشور</button>
+      </div>
+    </aside>
+
+    <!-- ===== الأصدقاء والبث (يسار) ===== -->
+    <aside class="side side-friends">
+      <div class="card">
+        <h3><svg class="ic"><use href="#i-users"/></svg>نشاط الأصدقاء</h3>
+        <ul class="people">
+          <li><div class="avatar">أح</div><div><b>أحمد</b><span>الاستماع لاحقاً</span></div><em>الآن</em></li>
+          <li><div class="avatar">م</div><div><b>محمد</b><span>استمع الآن</span></div><em>الآن</em></li>
+          <li><div class="avatar">ي</div><div><b>يوسف</b><span>استمع الآن</span></div><em>الآن</em></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><svg class="ic"><use href="#i-radio"/></svg>الآن على الهواء</h3>
+        <ul class="onair-list">
+          <li><b>100.6 نجوم إف إم مباشر</b><span>نجوم إف إم 100.6</span></li>
+          <li><b>برنامج في الاستوديو</b><span>15:00 · Nogoum FM</span></li>
+          <li><b>برنامج نجوم على الهوا</b><span>18:00 · Nogoum FM</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===== شريط المشغّل ===== -->
+  <footer class="player">
+    <button class="iconbtn" id="p-toggle" title="تشغيل/إيقاف"><svg class="ic"><use href="#i-play"/></svg></button>
+    <div class="p-now">
+      <b>نجوم إف إم 100.6</b>
+      <span>برنامج نجوم على الهوا — مع كريم الحميدي</span>
+    </div>
+    <div class="p-mid">
+      <div class="p-time"><span id="p-time">0:00 / 3:35</span></div>
+      <div class="pbar"><i id="p-fill"></i></div>
+    </div>
+    <div class="p-tools">
+      <button class="iconbtn sm" title="السابق"><svg class="ic"><use href="#i-skip"/></svg></button>
+      <button class="iconbtn sm" title="المفضلة"><svg class="ic"><use href="#i-heart"/></svg></button>
+      <span class="badge-live">Live</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ================= النوافذ ================= -->
+
+<!-- إنشاء قناة -->
+<div class="modal" id="modal-channel">
+  <div class="sheet">
+    <header>
+      <h2><svg class="ic"><use href="#i-mic"/></svg>إنشاء قناة جديدة</h2>
+      <button class="iconbtn" data-close><svg class="ic"><use href="#i-close"/></svg></button>
+    </header>
+
+    <div class="steps" id="chan-steps">
+      <div class="step" data-step="1">
+        <label class="field"><span>اسم القناة</span><input type="text" id="ch-name" placeholder="مثال: قناة المختارات العربية"></label>
+        <label class="field"><span>معرّف القناة</span><input type="text" placeholder="@namycchannel"></label>
+        <label class="field"><span>الفئة</span>
+          <select><option>موسيقى</option><option>بودكاست</option><option>برامج راديو</option><option>ترفيه</option></select>
+        </label>
+        <label class="field"><span>نبذة</span><textarea placeholder="عن القناة ومحتواها..."></textarea></label>
+      </div>
+
+      <div class="step" data-step="2" hidden>
+        <label class="field"><span>لون القناة</span><input type="text" placeholder="#7c3aed"></label>
+        <label class="field"><span>شعار القناة (رابط صورة)</span><input type="text" placeholder="https://..."></label>
+        <label class="field"><span>شعار صوتي افتتاحي</span><input type="text" placeholder="اسم القطعة الموسيقية"></label>
+      </div>
+
+      <div class="step" data-step="3" hidden>
+        <p class="hint">اختر أنواع المحتوى الذي ستنشره القناة:</p>
+        <div class="checks">
+          <label><input type="checkbox" checked> منشورات</label>
+          <label><input type="checkbox" checked> ريلز</label>
+          <label><input type="checkbox" checked> قصص</label>
+          <label><input type="checkbox"> حلقات مباشرة</label>
+          <label><input type="checkbox"> بودكاست</label>
+          <label><input type="checkbox"> قوائم تشغيل</label>
+        </div>
+      </div>
+
+      <div class="step" data-step="4" hidden>
+        <label class="field"><span>خيارات تحقيق الدخل</span></label>
+        <div class="checks">
+          <label><input type="checkbox" checked> إعلانات على الفيديوهات والمنشورات</label>
+          <label><input type="checkbox" checked> اشتراكات مدفوعة للقناة</label>
+          <label><input type="checkbox"> تبرعات المشاهدين</label>
+          <label><input type="checkbox"> رعايات وصفقات تجارية</label>
+        </div>
+        <div class="card metric">
+          <div class="metric-row"><span>المشتركون</span><b>0 / 1,000</b></div>
+          <div class="meter"><i style="width:0%"></i></div>
+          <div class="metric-row"><span>ساعات المشاهدة</span><b>0 / 4,000</b></div>
+          <div class="meter"><i style="width:0%"></i></div>
+          <p class="hint">تُفتح الإعلانات والاشتراكات عند استكمال الشروط أعلاه.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chan-progress"><i id="chan-progress"></i></div>
+    <footer class="sheet-foot">
+      <button class="btn" data-step-prev>السابق</button>
+      <button class="btn primary" data-step-next>التالي</button>
+    </footer>
+  </div>
+</div>
+
+<!-- استوديو القناة -->
+<div class="modal" id="modal-studio">
+  <div class="sheet">
+    <header>
+      <h2><svg class="ic"><use href="#i-coin"/></svg>استوديو القناة</h2>
+      <button class="iconbtn" data-close><svg class="ic"><use href="#i-close"/></svg></button>
+    </header>
+
+    <div class="tabs">
+      <button class="active" data-tab="ov">نظرة عامة</button>
+      <button data-tab="mn">تحقيق الدخل</button>
+      <button data-tab="ads">الإعلانات</button>
+    </div>
+
+    <div data-panel="ov">
+      <div class="card metric">
+        <div class="metric-row"><span>المشتركون</span><b>0 / 1,000</b></div>
+        <div class="meter"><i style="width:0%"></i></div>
+        <div class="metric-row"><span>ساعات المشاهدة (12 شهراً)</span><b>0 / 4,000</b></div>
+        <div class="meter"><i style="width:0%"></i></div>
+        <div class="metric-row"><span>متابعو القناة</span><b>—</b></div>
+      </div>
+      <p class="hint">أضف منشوراً أو ريلاً أو بثاً مباشراً ليبدأ نمو القناة.</p>
+    </div>
+
+    <div data-panel="mn" hidden>
+      <ul class="list">
+        <li><b>إعلانات القناة</b><span>تُفعّل بعد استكمال شروط الاشتراك</span></li>
+        <li><b>الاشتراكات المدفوعة</b><span>شهري أو سنوي</span></li>
+        <li><b>تبرعات المشاهدين</b><span>خلال البث المباشر</span></li>
+        <li><b>الرعايات</b><span>صفقات مع المعلنين</span></li>
+      </ul>
+      <button class="btn primary" data-open="ad">إنشاء حملة إعلانية</button>
+    </div>
+
+    <div data-panel="ads" hidden>
+      <ul class="list">
+        <li><b>موضع الإعلان</b><span>قبل / أثناء / بعد الفيديو</span></li>
+        <li><b>خطة الأرباح</b><span>مشاركة إيرادات الإعلانات</span></li>
+        <li><b>سياسة المحتوى</b><span>مراجعة الذكاء الاصطناعي والبشر</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- إنشاء منشور / ريل / قصة -->
+<div class="modal" id="modal-create">
+  <div class="sheet">
+    <header>
+      <h2><svg class="ic"><use href="#i-spark"/></svg>إنشاء محتوى</h2>
+      <button class="iconbtn" data-close><svg class="ic"><use href="#i-close"/></svg></button>
+    </header>
+
+    <div class="tabs" id="create-tabs">
+      <button class="active" data-tab="post">منشور</button>
+      <button data-tab="reel">ريل</button>
+      <button data-tab="story">قصة</button>
+    </div>
+
+    <div data-panel="post" class="mini">يُعرض المنشور في صفحتك ومجتمع My Music.</div>
+    <div data-panel="reel" class="mini" hidden>الريل فيديو عمودي يظهر في تبويب الريلز.</div>
+    <div data-panel="story" class="mini" hidden>القصة تختفي تلقائياً بعد 24 ساعة.</div>
+
+    <label class="field"><span>نص المحتوى</span>
+      <textarea id="post-text" placeholder="اكتب رأيك في أغنية اليوم..."></textarea>
+    </label>
+
+    <div class="ai-tools">
+      <button class="chip" data-ai="improve"><svg class="ic"><use href="#i-spark"/></svg>تحسين بالذكاء الاصطناعي</button>
+      <button class="chip" data-ai="shorten"><svg class="ic"><use href="#i-spark"/></svg>اختصار</button>
+      <button class="chip" data-ai="expand"><svg class="ic"><use href="#i-spark"/></svg>توسيع</button>
+      <button class="chip" data-ai="title"><svg class="ic"><use href="#i-spark"/></svg>توليد عنوان</button>
+      <button class="chip" data-ai="tags"><svg class="ic"><use href="#i-spark"/></svg>اقتراح هاشتاغات</button>
+    </div>
+
+    <label class="field" style="margin-top:14px"><span>إضافة صوت أو فيديو</span>
+      <select><option>بدون</option><option>أغنية من مكتبة My Music</option><option>رفع فيديو</option><option>تسجيل صوتي</option></select>
+    </label>
+
+    <footer class="sheet-foot">
+      <button class="btn" data-close>إلغاء</button>
+      <button class="btn primary" id="btn-publish"><svg class="ic"><use href="#i-upload"/></svg>نشر</button>
+    </footer>
+  </div>
+</div>
+
+<!-- موضوع منتدى -->
+<div class="modal" id="modal-forum">
+  <div class="sheet">
+    <header>
+      <h2><svg class="ic"><use href="#i-forum"/></svg>موضوع جديد في المنتدى</h2>
+      <button class="iconbtn" data-close><svg class="ic"><use href="#i-close"/></svg></button>
+    </header>
+    <label class="field"><span>القسم</span>
+      <select id="forum-cat"><option>الموسيقى العربية</option><option>الراديو والبرامج</option><option>صناع المحتوى</option></select>
+    </label>
+    <label class="field"><span>العنوان</span><input type="text" id="forum-title" placeholder="اكتب عنوان الموضوع..."></label>
+    <label class="field"><span>النص</span><textarea id="forum-body" placeholder="ابدأ النقاش..."></textarea></label>
+    <footer class="sheet-foot">
+      <button class="btn" data-close>إلغاء</button>
+      <button class="btn primary" id="btn-forum">نشر الموضوع</button>
+    </footer>
+  </div>
+</div>
+
+<!-- حملة إعلانية -->
+<div class="modal" id="modal-ad">
+  <div class="sheet">
+    <header>
+      <h2><svg class="ic"><use href="#i-ad"/></svg>إنشاء حملة إعلانية</h2>
+      <button class="iconbtn" data-close><svg class="ic"><use href="#i-close"/></svg></button>
+    </header>
+    <label class="field"><span>اسم الحملة</span><input type="text" id="ad-name" placeholder="مثال: حملة إطلاق ألبوم"></label>
+    <label class="field"><span>نوع الإعلان</span>
+      <select id="ad-type"><option>إعلان صوتي داخل البث</option><option>إعلان مستهدف للمستخدمين</option><option>رعاية قناة</option></select>
+    </label>
+    <label class="field"><span>الميزانية اليومية</span><input type="number" id="ad-budget" min="0" placeholder="0"></label>
+    <label class="field"><span>المدة (أيام)</span><input type="number" id="ad-days" min="1" placeholder="7"></label>
+    <label class="field"><span>الاستهداف</span>
+      <select id="ad-target"><option>كل المستخدمين</option><option>مهتمون بالموسيقى العربية</option><option>المشتركون في قنوات</option><option>مستخدمو البث المباشر</option></select>
+    </label>
+    <footer class="sheet-foot">
+      <button class="btn" data-close>إلغاء</button>
+      <button class="btn primary" id="btn-ad">إطلاق الحملة</button>
+    </footer>
+  </div>
+</div>
+
+<!-- جلب إلى My Music -->
+<div class="modal" id="modal-import">
+  <div class="sheet">
+    <header>
+      <h2><svg class="ic"><use href="#i-upload"/></svg>جلب إلى My Music</h2>
+      <button class="iconbtn" data-close><svg class="ic"><use href="#i-close"/></svg></button>
+    </header>
+    <label class="field"><span>المصدر</span>
+      <select id="imp-src"><option>قائمة تشغيل برابط</option><option>قناة من صناع المحتوى</option><option>ملف صوتي</option></select>
+    </label>
+    <label class="field"><span>الاسم أو الرابط</span><input type="text" id="imp-val" placeholder="اسم القائمة أو الرابط"></label>
+    <label class="field"><span>وجهة الحفظ</span>
+      <select><option>قوائم التشغيل</option><option>المفضلة</option><option>الاستماع لاحقاً</option></select>
+    </label>
+    <footer class="sheet-foot">
+      <button class="btn" data-close>إلغاء</button>
+      <button class="btn primary" id="btn-import">استيراد</button>
+    </footer>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
