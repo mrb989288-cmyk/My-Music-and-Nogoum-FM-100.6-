@@ -1,790 +1,237 @@
-const HTML = `<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MyMusic & نجوم إف إم 100.6 | تواصل اجتماعي وقنوات</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Music & Nogoum FM 100.6 — مجلة ومنصة نوافذ</title>
   <style>
     :root {
-      --bg-main: #090a12;
-      --bg-panel: #121424;
-      --bg-card: #181b30;
-      --bg-card-hover: #212540;
-      --border-color: rgba(255, 255, 255, 0.09);
-      --text-primary: #f5f6fc;
-      --text-secondary: #9aa0bc;
-      /* ألوان نجوم إف إم 100.6 + داكن MyMusic */
-      --accent-live: #e11d48;
-      --accent-yellow: #facc15;
-      --accent-purple: #7c3aed;
-      --accent-indigo: #4f46e5;
-      --accent-cyan: #22d3ee;
-      --player-height: 82px;
-      --header-height: 68px;
-      --radius-lg: 16px;
-      --radius-md: 12px;
+      --bg: #070b14;
+      --navy: #0e1a33;
+      --card: #111827;
+      --line: #23304d;
+      --text: #f3f6fc;
+      --muted: #9fb0cc;
+      --accent: #f59e0b;
+      --accent2: #2563eb;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Cairo", sans-serif; }
-
+    * { box-sizing: border-box; }
     body {
-      background: radial-gradient(circle at top right, #1b1536 0%, var(--bg-main) 48%);
-      color: var(--text-primary);
-      min-height: 100vh;
-      padding-bottom: var(--player-height);
-      overflow-x: hidden;
-      transition: padding-bottom 0.2s ease;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, var(--navy), var(--bg) 55%);
+      color: var(--text);
     }
-    body.hide-player { padding-bottom: 24px; }
-
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #2c304f; border-radius: 10px; }
-
-    /* Header */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      height: var(--header-height);
-      background: rgba(12, 14, 26, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      gap: 14px;
+    header {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      padding: 12px 18px; background: rgba(7, 11, 20, .92); border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
     }
-
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.02rem; cursor: pointer; white-space: nowrap; }
-    .brand-badge {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent-live), var(--accent-purple));
-      display: grid; place-items: center; color: #fff; font-size: 1rem;
-      box-shadow: 0 0 14px rgba(225, 29, 72, 0.35);
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+    .badge { background: var(--accent); color: #070b14; padding: 3px 9px; border-radius: 999px; font-size: 12px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      cursor: pointer; border: 1px solid var(--line); background: var(--card); color: var(--text);
+      padding: 8px 13px; border-radius: 10px; font-weight: 600;
     }
-    .brand small { color: var(--accent-yellow); font-weight: 800; font-size: 0.78rem; }
-
-    .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
-    .nav-links button {
-      background: transparent; border: none; color: var(--text-secondary);
-      padding: 7px 13px; border-radius: 10px; font-size: 0.88rem; font-weight: 700;
-      cursor: pointer; transition: 0.2s; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+    button.primary { background: var(--accent2); border-color: transparent; }
+    button.gold { background: var(--accent); color: #070b14; border-color: transparent; }
+    main { max-width: 1180px; margin: 18px auto; padding: 0 14px; display: grid; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px;
     }
-    .nav-links button:hover, .nav-links button.active {
-      color: #fff; background: rgba(225, 29, 72, 0.22); border: 1px solid rgba(225, 29, 72, 0.35);
+    .stories { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+    .story {
+      min-width: 125px; height: 170px; border-radius: 14px; padding: 10px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: linear-gradient(160deg, #1d4ed8, #0e1a33 65%, #f59e0b33);
+      border: 1px solid var(--line); cursor: pointer;
     }
-
-    .search-box { flex: 1; max-width: 290px; position: relative; }
-    .search-box input {
-      width: 100%; background: var(--bg-card); border: 1px solid var(--border-color);
-      border-radius: 999px; padding: 8px 36px 8px 14px; color: #fff; font-size: 0.84rem; outline: none;
+    .feed-item { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+    .channels { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .ch-thumb {
+      height: 128px; border-radius: 12px; background: linear-gradient(135deg, #0e1a33, #f59e0b55);
+      display: flex; align-items: end; padding: 10px; font-weight: 700;
     }
-    .search-box i { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 0.82rem; }
-
-    .header-actions { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-    .live-pill {
-      background: var(--accent-live); color: #fff; padding: 4px 12px; border-radius: 999px;
-      font-size: 0.76rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px;
-      cursor: pointer; border: none; animation: pulse 1.8s infinite;
+    dialog {
+      width: min(620px, 94vw); border: 1px solid var(--line); border-radius: 16px;
+      background: #0c1322; color: var(--text); padding: 16px;
     }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
-
-    .icon-btn {
-      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-color);
-      background: var(--bg-card); color: var(--text-primary); cursor: pointer; display: grid; place-items: center;
+    dialog::backdrop { background: rgba(0,0,0,.72); }
+    textarea, input, select {
+      width: 100%; margin: 6px 0 12px; padding: 10px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--text);
     }
-    .icon-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
-
-    .avatar {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple));
-      display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; color: #fff; flex-shrink: 0;
-    }
-
-    /* Views */
-    .view-section { display: none; }
-    .view-section.active { display: block; }
-
-    .layout {
-      display: grid; grid-template-columns: 240px 1fr 290px; gap: 18px;
-      max-width: 1480px; margin: 0 auto; padding: 18px 20px 28px;
-    }
-    .layout-social {
-      display: grid; grid-template-columns: 250px 1fr 290px; gap: 18px;
-      max-width: 1440px; margin: 0 auto; padding: 18px 20px 28px;
-    }
-    .layout-single { max-width: 1260px; margin: 0 auto; padding: 18px 20px 28px; }
-
-    .panel {
-      background: var(--bg-panel); border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg); padding: 16px;
-    }
-
-    /* Buttons */
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent-live), var(--accent-purple));
-      color: #fff; border: none; border-radius: 999px; padding: 9px 18px;
-      font-weight: 700; font-size: 0.86rem; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 7px; transition: 0.2s;
-    }
-    .btn-primary:hover { transform: translateY(-1px); opacity: 0.94; }
-
-    .btn-secondary {
-      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple));
-      color: #fff; border: none; border-radius: 999px; padding: 8px 16px;
-      font-weight: 700; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    }
-
-    .btn-outline {
-      background: transparent; color: var(--text-primary); border: 1px solid var(--border-color);
-      border-radius: 999px; padding: 6px 14px; font-size: 0.82rem; font-weight: 600;
-      cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .btn-outline:hover { border-color: var(--accent-yellow); color: var(--accent-yellow); }
-
-    /* Sidebar */
-    .sidebar-section-title { font-size: 0.78rem; color: var(--accent-yellow); margin: 14px 0 8px; font-weight: 800; }
-    .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-    .sidebar-menu button {
-      width: 100%; background: transparent; border: none; display: flex; align-items: center; gap: 10px;
-      padding: 9px 12px; border-radius: 10px; color: var(--text-secondary);
-      font-size: 0.88rem; cursor: pointer; text-align: right; transition: 0.2s;
-    }
-    .sidebar-menu button:hover, .sidebar-menu button.active { background: var(--bg-card); color: #fff; }
-    .sidebar-menu i { width: 18px; text-align: center; color: var(--accent-live); }
-
-    .center-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-
-    /* Hero */
-    .hero {
-      border-radius: var(--radius-lg);
-      background: linear-gradient(110deg, #1b102c 0%, #3a1230 55%, #162447 100%);
-      border: 1px solid rgba(225, 29, 72, 0.4);
-      padding: 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    }
-    .hero-info h2 { font-size: 1.55rem; margin: 10px 0 4px; font-weight: 800; }
-    .hero-info p { color: #d8dcef; font-size: 0.92rem; margin-bottom: 14px; }
-    .hero-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .hero-visual {
-      width: 112px; height: 112px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.25), rgba(225, 29, 72, 0.45));
-      border: 2px solid rgba(255, 255, 255, 0.2);
-      display: grid; place-items: center; font-size: 2.3rem; color: #fff; flex-shrink: 0;
-    }
-
-    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
-    .section-head h3 { font-size: 1.04rem; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; }
-
-    /* Cards & Grids */
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-    .music-card {
-      background: var(--bg-card); border: 1px solid var(--border-color);
-      border-radius: var(--radius-md); padding: 12px; cursor: pointer; transition: 0.2s;
-    }
-    .music-card:hover { background: var(--bg-card-hover); transform: translateY(-2px); border-color: var(--accent-yellow); }
-    .card-cover {
-      height: 102px; border-radius: 10px; display: grid; place-items: center;
-      font-weight: 800; font-size: 0.95rem; margin-bottom: 10px; color: #fff;
-      text-align: center; padding: 8px;
-      background: linear-gradient(135deg, var(--accent-live), var(--accent-purple));
-    }
-    .cover-alt { background: linear-gradient(135deg, #162447, var(--accent-indigo)); }
-    .cover-gold { background: linear-gradient(135deg, #b45309, #e11d48); }
-    .music-card h4 { font-size: 0.9rem; margin-bottom: 2px; }
-    .music-card p { font-size: 0.75rem; color: var(--text-secondary); }
-
-    /* Live TV Box */
-    .tv-frame {
-      background: #000; border-radius: 14px; border: 1px solid var(--border-color);
-      overflow: hidden; position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center;
-    }
-    .tv-frame iframe { width: 100%; height: 100%; border: none; }
-
-    /* Social Feed */
-    .sub-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--border-color); }
-    .sub-tab {
-      background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-secondary);
-      padding: 6px 14px; border-radius: 999px; font-size: 0.83rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .sub-tab.active { background: var(--accent-live); color: #fff; border-color: transparent; }
-
-    .stories-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
-    .story-item {
-      min-width: 92px; background: var(--bg-card); border: 2px solid var(--accent-live);
-      border-radius: 14px; padding: 10px 8px; text-align: center; cursor: pointer; flex-shrink: 0;
-    }
-    .story-item.add-story { border-style: dashed; border-color: var(--accent-yellow); }
-    .story-item p { font-size: 0.75rem; margin-top: 6px; color: var(--text-primary); font-weight: 600; }
-
-    .composer-box {
-      background: var(--bg-card); border: 1px solid var(--border-color);
-      border-radius: var(--radius-md); padding: 14px; margin-bottom: 16px;
-    }
-    .composer-box textarea, .form-control {
-      width: 100%; background: var(--bg-main); border: 1px solid var(--border-color);
-      border-radius: 10px; padding: 10px 12px; color: var(--text-primary); font-size: 0.88rem;
-      outline: none; resize: vertical; margin-bottom: 10px;
-    }
-    .composer-box textarea:focus, .form-control:focus { border-color: var(--accent-cyan); }
-    .composer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .composer-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .composer-controls select {
-      background: var(--bg-panel); color: var(--text-primary); border: 1px solid var(--border-color);
-      border-radius: 8px; padding: 6px 10px; font-size: 0.82rem; outline: none;
-    }
-
-    /* Post Card */
-    .post-card {
-      background: var(--bg-card); border: 1px solid var(--border-color);
-      border-radius: var(--radius-md); padding: 14px; margin-bottom: 12px; transition: 0.2s;
-    }
-    .post-card:hover { border-color: rgba(225, 29, 72, 0.45); }
-    .post-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-    .post-author { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .post-author h4 { font-size: 0.9rem; }
-    .post-author span { font-size: 0.74rem; color: var(--text-secondary); display: block; }
-    .badge-tag {
-      background: rgba(250, 204, 21, 0.16); color: var(--accent-yellow);
-      padding: 2px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
-    }
-    .post-body { font-size: 0.92rem; line-height: 1.65; margin-bottom: 10px; color: #e8ebf7; }
-    .post-media {
-      width: 100%; border-radius: 10px; margin-bottom: 10px; max-height: 360px; object-fit: cover;
-      border: 1px solid var(--border-color); display: block;
-    }
-    .post-stats {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      border-top: 1px solid var(--border-color); padding-top: 10px; color: var(--text-secondary); font-size: 0.84rem;
-    }
-    .post-stats button {
-      background: none; border: none; color: inherit; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 8px;
-    }
-    .post-stats button:hover { background: rgba(255,255,255,0.05); color: #fff; }
-    .post-stats button.liked { color: var(--accent-live); font-weight: 700; }
-
-    /* Channels */
-    .channels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-    .channel-card {
-      background: var(--bg-card); border: 1px solid var(--border-color);
-      border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column;
-    }
-    .channel-banner { height: 74px; padding: 12px; display: flex; align-items: flex-end; justify-content: space-between; }
-    .channel-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-    .channel-meta { font-size: 0.78rem; color: var(--text-secondary); display: flex; gap: 12px; }
-    .earn-badge { color: var(--accent-yellow); font-weight: 800; font-size: 0.82rem; }
-
-    /* Reels */
-    .reels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 14px; }
-    .reel-card {
-      height: 290px; border-radius: var(--radius-md);
-      background: linear-gradient(180deg, #2a1438 0%, #090a12 100%);
-      border: 1px solid var(--border-color); padding: 14px;
-      display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
-    }
-    .reel-card:hover { border-color: var(--accent-yellow); }
-
-    /* Stats */
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .stat-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 14px; }
-    .stat-card small { color: var(--text-secondary); font-size: 0.78rem; }
-    .stat-card h3 { color: var(--accent-cyan); font-size: 1.4rem; margin-top: 4px; }
-    .stat-card.gold h3 { color: var(--accent-yellow); }
-
-    /* Schedule list */
-    .list-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border-color); }
-    .list-item:last-child { border-bottom: none; }
-    .list-item h5 { font-size: 0.84rem; font-weight: 700; }
-    .list-item p { font-size: 0.74rem; color: var(--text-secondary); }
-    .time-badge {
-      background: rgba(225, 29, 72, 0.2); color: var(--accent-yellow);
-      padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; margin-right: auto;
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 500;
-      background: rgba(9, 10, 18, 0.88); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; padding: 18px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
-      background: var(--bg-panel); border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg); padding: 20px;
-    }
-    .comment-item {
-      background: var(--bg-card); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
-      border: 1px solid var(--border-color); font-size: 0.86rem;
-    }
-
-    /* Sticky Bottom Player */
-    .player {
-      position: fixed; bottom: 0; right: 0; left: 0; height: var(--player-height);
-      background: rgba(12, 14, 26, 0.97); backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border-color);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 20px; gap: 16px; z-index: 200; transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-    body.hide-player .player { transform: translateY(105%); opacity: 0; pointer-events: none; }
-    .now-playing { display: flex; align-items: center; gap: 12px; min-width: 210px; }
-    .np-art {
-      width: 46px; height: 46px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent-live), var(--accent-purple));
-      display: grid; place-items: center; font-size: 1.1rem;
-    }
-    .np-text h4 { font-size: 0.86rem; }
-    .np-text p { font-size: 0.74rem; color: var(--text-secondary); }
-    .player-center { flex: 1; max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .controls { display: flex; align-items: center; gap: 16px; }
-    .controls button { background: none; border: none; color: var(--text-secondary); font-size: 1rem; cursor: pointer; }
-    .controls .play-btn {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent-live), var(--accent-purple));
-      color: #fff; font-size: 0.95rem; display: grid; place-items: center;
-    }
-    .wave-bar { width: 100%; display: flex; align-items: center; gap: 10px; font-size: 0.72rem; color: var(--text-secondary); }
-    .progress-track { flex: 1; height: 4px; background: #2b2f4d; border-radius: 99px; overflow: hidden; }
-    .progress-fill { width: 48%; height: 100%; background: linear-gradient(90deg, var(--accent-live), var(--accent-yellow)); }
-    .player-extra { display: flex; align-items: center; gap: 12px; color: var(--text-secondary); font-size: 0.82rem; }
-    .hd-badge { border: 1px solid var(--accent-yellow); color: var(--accent-yellow); padding: 1px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; }
-
-    /* Responsive */
-    @media (max-width: 1120px) {
-      .layout, .layout-social { grid-template-columns: 210px 1fr; }
-      .right-col { grid-column: 1 / -1; }
-    }
-    @media (max-width: 820px) {
-      .header { padding: 0 10px; gap: 8px; }
-      .nav-links, .search-box { display: none; }
-      .layout, .layout-social { grid-template-columns: 1fr; padding: 12px; }
-      .hero { flex-direction: column; align-items: flex-start; padding: 18px; }
-      .composer-row { grid-template-columns: 1fr; }
-      .player-extra { display: none; }
-      .now-playing { min-width: auto; }
-    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <audio id="radioAudio" preload="none"></audio>
-
-  <header class="header">
-    <div class="brand" onclick="switchView('radio')">
-      <span class="brand-badge"><i class="fa-solid fa-radio"></i></span>
-      <div>
-        <div>MyMusic & نجوم إف إم</div>
-        <small>100.6 FM • شبكة التواصل والقنوات</small>
-      </div>
+  <header>
+    <div class="brand">
+      <span>My Music × نجوم FM 100.6</span>
+      <span class="badge">LIVE 100.6</span>
     </div>
-
-    <ul class="nav-links">
-      <li><button class="active" data-view="radio" onclick="switchView('radio')"><i class="fa-solid fa-radio"></i> نجوم إف إم</button></li>
-      <li><button data-view="social" onclick="switchView('social')"><i class="fa-solid fa-users"></i> التواصل الاجتماعي</button></li>
-      <li><button data-view="channels" onclick="switchView('channels')"><i class="fa-solid fa-tv"></i> القنوات والربح</button></li>
-      <li><button data-view="reels" onclick="switchView('reels')"><i class="fa-solid fa-clapperboard"></i> ريلز</button></li>
-      <li><button data-view="stats" onclick="switchView('stats')"><i class="fa-solid fa-coins"></i> أرباحي</button></li>
-    </ul>
-
-    <div class="search-box">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input id="searchInput" type="search" placeholder="ابحث عن منشور، قناة، أغنية..." oninput="handleSearch(this.value)" />
-    </div>
-
-    <div class="header-actions">
-      <button class="live-pill" onclick="switchView('radio'); togglePlay();"><i class="fa-solid fa-circle"></i> مباشر</button>
-      <button class="icon-btn" title="إنشاء قناة جديدة" onclick="openCreateChannelModal()"><i class="fa-solid fa-plus"></i></button>
-      <button class="icon-btn" title="إخفاء/إظهار المشغل" onclick="togglePlayer()"><i class="fa-solid fa-sliders"></i></button>
-      <div class="avatar" title="حسابي وأرباحي" onclick="switchView('stats')" style="cursor:pointer">م</div>
+    <div class="tabs">
+      <button onclick="showTab('social')" class="primary">التواصل والقصص</button>
+      <button onclick="showTab('channels')">قنوات يوتيوب</button>
+      <button onclick="openModal('composerModal')" class="gold">+ نشر / ريل / قصة</button>
+      <button onclick="openModal('channelModal')">+ إنشاء قناة</button>
     </div>
   </header>
 
-  <!-- 1. قسم نجوم إف إم 100.6 والتلفزيون -->
-  <section id="view-radio" class="view-section active">
-    <div class="layout">
-      <aside class="panel">
-        <div class="sidebar-section-title">أقسام المنصة</div>
-        <ul class="sidebar-menu">
-          <li><button class="active" onclick="switchView('radio')"><i class="fa-solid fa-tower-broadcast"></i> بث نجوم إف إم</button></li>
-          <li><button onclick="switchView('social')"><i class="fa-solid fa-comments"></i> التواصل الاجتماعي</button></li>
-          <li><button onclick="switchView('channels')"><i class="fa-solid fa-video"></i> إنشاء القنوات</button></li>
-          <li><button onclick="switchView('reels')"><i class="fa-solid fa-clapperboard"></i> مقاطع ريلز</button></li>
-          <li><button onclick="switchView('stats')"><i class="fa-solid fa-wallet"></i> لوحة الأرباح</button></li>
-        </ul>
+  <main>
+    <section id="tab-social">
+      <div class="card">
+        <h3>القصص (أسلوب الصفحات)</h3>
+        <div class="stories" id="storiesList"></div>
+      </div>
 
-        <div class="sidebar-section-title">أقسام نجوم إف إم 100.6</div>
-        <ul class="sidebar-menu" id="stationsList">
-          <li><button class="active" onclick="selectTrack('نجوم إف إم 100.6', 'البث المباشر - القاهرة', 'https://ice1.somafm.com/groovesalad-128-mp3', this)"><i class="fa-solid fa-radio"></i> البث المباشر 100.6</button></li>
-          <li><button onclick="selectTrack('نجوم TV - الاستوديو', 'البث المرئي المباشر', '', this)"><i class="fa-solid fa-tv"></i> نجوم TV المباشر</button></li>
-          <li><button onclick="selectTrack('عمرو دياب - مختارات', 'MyMusic Radio', 'https://ice1.somafm.com/beatblender-128-mp3', this)"><i class="fa-solid fa-music"></i> مختارات الهضبة</button></li>
-          <li><button onclick="selectTrack('سهرات طربية', 'بث ليل القاهرة', 'https://ice1.somafm.com/lush-128-mp3', this)"><i class="fa-solid fa-moon"></i> سهرات طربية</button></li>
-        </ul>
-      </aside>
-
-      <main class="center-col">
-        <div class="hero">
-          <div class="hero-info">
-            <span class="live-pill"><i class="fa-solid fa-tower-broadcast"></i> 100.6 FM • HD</span>
-            <h2>نجوم إف إم مباشر + شبكتك الاجتماعية</h2>
-            <p>استمع للبث المباشر، شاهد الاستوديو، أنشئ قناتك الخاصة، وانشر فيديوهات وريلز واربح من المشاهدات والتفاعل.</p>
-            <div class="hero-actions">
-              <button class="btn-primary" onclick="togglePlay()">
-                <i id="heroPlayIcon" class="fa-solid fa-play"></i>
-                <span id="heroPlayLabel">تشغيل البث</span>
-              </button>
-              <button class="btn-secondary" onclick="switchView('social')"><i class="fa-solid fa-users"></i> ادخل المجتمع</button>
-              <button class="btn-outline" onclick="openCreateChannelModal()"><i class="fa-solid fa-plus"></i> أنشئ قناتك الآن</button>
-            </div>
-          </div>
-          <div class="hero-visual">
-            <i id="heroDisc" class="fa-solid fa-compact-disc"></i>
-          </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>موجز المجلة والتواصل الاجتماعي</h3>
+          <div id="feedList"></div>
         </div>
-
-        <div class="panel">
-          <div class="section-head">
-            <h3><i class="fa-solid fa-tv" style="color:var(--accent-live)"></i> استوديو نجوم TV المباشر</h3>
-            <button class="btn-outline" onclick="window.open('https://www.nogoumfm.net/', '_blank')">الموقع الرسمي لنجوم إف إم</button>
-          </div>
-          <div class="tv-frame">
-            <iframe src="https://www.youtube.com/embed/live_stream?channel=UChp1b0wJ9jQ9Z1z9X0c9z9A" title="Nogoum FM Live" allowfullscreen></iframe>
-          </div>
+        <div class="card">
+          <h3>استوديو التعديل بالذكاء الاصطناعي (منشورات وريلز)</h3>
+          <p class="muted">حسّن صياغة المنشور أو سكربت الريل ثم افتحه داخل نافذة النشر.</p>
+          <textarea id="aiInput" rows="4" placeholder="اكتب فكرة منشور أو ريل..."></textarea>
+          <select id="aiMode">
+            <option value="منشور صفحة">صياغة منشور صفحة</option>
+            <option value="سكربت ريلز">سكربت ريلز سريع</option>
+            <option value="عنوان مجلة">عنوان غلاف مجلة</option>
+          </select>
+          <button class="primary" onclick="runAI()">توليد بالذكاء الاصطناعي</button>
+          <p id="aiResult" class="muted"></p>
         </div>
-
-        <div class="panel">
-          <div class="section-head">
-            <h3>برامج وأقسام نجوم إف إم</h3>
-            <button class="btn-outline" onclick="switchView('channels')">عرض كل القنوات</button>
-          </div>
-          <div class="cards-grid">
-            <div class="music-card" onclick="selectTrack('عيش صباحك', 'يوسف التهامي وفانا إمام', '', null)">
-              <div class="card-cover">عيش صباحك</div>
-              <h4>عيش صباحك</h4>
-              <p>8:00 ص - 10:00 ص</p>
-            </div>
-            <div class="music-card" onclick="selectTrack('أجمد 7 الساعة 7', 'جيهان عبدالله', '', null)">
-              <div class="card-cover cover-gold">أجمد 7</div>
-              <h4>أجمد 7 الساعة 7</h4>
-              <p>أقوى الأغاني يومياً</p>
-            </div>
-            <div class="music-card" onclick="selectTrack('كلام في الزحمة', 'مروان قدري ويارا الجندي', '', null)">
-              <div class="card-cover cover-alt">كلام في الزحمة</div>
-              <h4>كلام في الزحمة</h4>
-              <p>5:00 م - 7:00 م</p>
-            </div>
-            <div class="music-card" onclick="selectTrack('عمرو دياب - ألبوم', 'MyMusic VIP', '', null)">
-              <div class="card-cover">عمرو دياب</div>
-              <h4>مختارات الهضبة</h4>
-              <p>الأكثر استماعاً</p>
-            </div>
-          </div>
-        </div>
-      </main>
-
-      <aside class="panel right-col">
-        <div class="section-head"><h3>جدول اليوم 100.6</h3></div>
-        <div class="list-item"><div><h5>عيش صباحك</h5><p>مباشر من الاستوديو</p></div><span class="time-badge">08:00</span></div>
-        <div class="list-item"><div><h5>بنشجع أمهات مصر</h5><p>رنا خطاب</p></div><span class="time-badge">11:00</span></div>
-        <div class="list-item"><div><h5>ميكس 100.6</h5><p>أحدث الإصدارات</p></div><span class="time-badge">14:00</span></div>
-        <div class="list-item"><div><h5>كلام في الزحمة</h5><p>مروان قدري ويارا</p></div><span class="time-badge">17:00</span></div>
-        <div class="list-item"><div><h5>أجمد 7 الساعة 7</h5><p>جيهان عبدالله</p></div><span class="time-badge">19:00</span></div>
-        <div class="list-item"><div><h5>لدي أقوال أخرى</h5><p>إبراهيم عيسى</p></div><span class="time-badge">21:00</span></div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- 2. قسم التواصل الاجتماعي (منافس فيسبوك وإنستجرام) -->
-  <section id="view-social" class="view-section">
-    <div class="layout-social">
-      <aside class="panel">
-        <div class="sidebar-section-title">اختصارات المجتمع</div>
-        <ul class="sidebar-menu">
-          <li><button class="active" onclick="filterPosts('الكل', null)"><i class="fa-solid fa-fire"></i> آخر الأخبار (Feed)</button></li>
-          <li><button onclick="filterPosts('فيديو', null)"><i class="fa-solid fa-circle-play"></i> فيديوهات القنوات</button></li>
-          <li><button onclick="filterPosts('موسيقى', null)"><i class="fa-solid fa-music"></i> ترشيحات الأغاني</button></li>
-          <li><button onclick="filterPosts('إذاعة', null)"><i class="fa-solid fa-radio"></i> نقاشات نجوم إف إم</button></li>
-          <li><button onclick="openCreateChannelModal()"><i class="fa-solid fa-plus-circle"></i> إنشاء قناة للربح</button></li>
-        </ul>
-      </aside>
-
-      <main class="center-col">
-        <div class="panel">
-          <div class="stories-row" id="storiesRow">
-            <div class="story-item add-story" onclick="openAddStoryModal()">
-              <i class="fa-solid fa-plus" style="color:var(--accent-yellow);font-size:1.3rem"></i>
-              <p>أضف ستوري</p>
-            </div>
-            <div class="story-item" onclick="openInfoModal('ستوري نجوم إف إم 100.6', 'البث المباشر شغال الآن من استوديوهات نجوم إف إم بأعلى جودة!')">
-              <i class="fa-solid fa-radio" style="color:var(--accent-live);font-size:1.2rem"></i>
-              <p>نجوم 100.6</p>
-            </div>
-            <div class="story-item" onclick="openInfoModal('ستوري عمرو دياب', 'استمع لأحدث مختارات الهضبة وشاركنا أغنيتك المفضلة.')">
-              <i class="fa-solid fa-music" style="color:var(--accent-cyan);font-size:1.2rem"></i>
-              <p>الهضبة</p>
-            </div>
-          </div>
-
-          <div class="composer-box">
-            <textarea id="postInput" rows="2" placeholder="بم تفكر؟ انشر فكرة، أغنية، أو رابط فيديو/صورة ليزداد تفاعلك وأرباحك..."></textarea>
-            <div class="composer-row">
-              <input id="postMediaUrl" class="form-control" style="margin-bottom:0" type="url" placeholder="رابط صورة اختياري (https://...)" />
-              <select id="postChannelSelect" class="form-control" style="margin-bottom:0"></select>
-            </div>
-            <div class="composer-controls" style="margin-top:8px">
-              <select id="postTag">
-                <option value="عام">عام</option>
-                <option value="موسيقى">موسيقى</option>
-                <option value="إذاعة">إذاعة</option>
-                <option value="فيديو">فيديو</option>
-              </select>
-              <button class="btn-primary" onclick="addPost()"><i class="fa-solid fa-paper-plane"></i> نشر الآن</button>
-            </div>
-          </div>
-
-          <div class="sub-tabs" id="socialTabs">
-            <button class="sub-tab active" onclick="filterPosts('الكل', this)">الكل</button>
-            <button class="sub-tab" onclick="filterPosts('موسيقى', this)">موسيقى</button>
-            <button class="sub-tab" onclick="filterPosts('إذاعة', this)">إذاعة</button>
-            <button class="sub-tab" onclick="filterPosts('فيديو', this)">فيديو</button>
-            <button class="sub-tab" onclick="filterPosts('عام', this)">عام</button>
-          </div>
-
-          <div id="postsList"></div>
-        </div>
-      </main>
-
-      <aside class="panel right-col">
-        <div class="section-head"><h3>قنوات مقترحة للربح</h3></div>
-        <div id="suggestedChannels"></div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- 3. قسم إنشاء القنوات والربح (منافس يوتيوب) -->
-  <section id="view-channels" class="view-section">
-    <div class="layout-single">
-      <div class="panel">
-        <div class="section-head">
-          <h3><i class="fa-solid fa-tv" style="color:var(--accent-yellow)"></i> القنوات وصناع المحتوى</h3>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn-secondary" onclick="openUploadVideoModal()"><i class="fa-solid fa-upload"></i> نشر فيديو / ريلز</button>
-            <button class="btn-primary" onclick="openCreateChannelModal()"><i class="fa-solid fa-plus"></i> إنشاء قناة جديدة</button>
-          </div>
-        </div>
-        <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:16px">
-          أنشئ قناتك الخاصة، انشر فيديوهات وريلز داخل الموقع، واكسب من المشاهدات ($0.02 لكل مشاهدة) والإعجابات والمشتركين.
-        </p>
-        <div class="channels-grid" id="channelsGrid"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 4. قسم الريلز -->
-  <section id="view-reels" class="view-section">
-    <div class="layout-single">
-      <div class="panel">
-        <div class="section-head">
-          <h3><i class="fa-solid fa-clapperboard" style="color:var(--accent-live)"></i> مقاطع ريلز سريعة</h3>
-          <button class="btn-primary" onclick="openUploadVideoModal()"><i class="fa-solid fa-plus"></i> رفع ريلز جديد</button>
-        </div>
-        <div class="reels-grid" id="reelsGrid"></div>
+    <section id="tab-channels" class="hidden">
+      <div class="card">
+        <h3>شبكة القنوات (عرض في نوافذ داخل الموقع)</h3>
+        <div class="channels" id="channelsList"></div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- 5. قسم الأرباح والإحصائيات -->
-  <section id="view-stats" class="view-section">
-    <div class="layout-single">
-      <div class="panel">
-        <div class="section-head">
-          <h3><i class="fa-solid fa-coins" style="color:var(--accent-yellow)"></i> لوحة أرباحي وإحصائيات القنوات</h3>
-          <button class="btn-primary" onclick="openCreateChannelModal()"><i class="fa-solid fa-plus"></i> قناة جديدة</button>
-        </div>
-        <div class="stats-grid" id="statsGrid"></div>
-        <div class="section-head"><h3>أداء قنواتك</h3></div>
-        <div id="myChannelsStats"></div>
-      </div>
+  <!-- نافذة النشر والقصص والريلز -->
+  <dialog id="composerModal">
+    <h3>إنشاء منشور / قصة / ريل</h3>
+    <select id="postType">
+      <option value="post">منشور صفحة</option>
+      <option value="story">قصة (Story)</option>
+      <option value="reel">ريلز (Reels)</option>
+    </select>
+    <textarea id="postText" rows="4" placeholder="ماذا يدور في بالك على موجة 100.6؟"></textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button onclick="closeModal('composerModal')">إغلاق</button>
+      <button class="gold" onclick="addItem()">نشر الآن</button>
     </div>
-  </section>
+  </dialog>
 
-  <!-- Modal: عرض المنشور والتعليقات -->
-  <div id="postModal" class="modal-backdrop" onclick="if (event.target === this) closeModal('postModal')">
-    <div class="modal-box">
-      <div class="section-head">
-        <h3 id="modalPostTitle">تفاصيل المنشور</h3>
-        <button class="btn-outline" onclick="closeModal('postModal')">إغلاق</button>
-      </div>
-      <div id="modalPostContent"></div>
-      <hr style="border:none;border-top:1px solid var(--border-color);margin:14px 0" />
-      <h4 style="margin-bottom:10px">التعليقات</h4>
-      <div id="modalCommentsList"></div>
-      <div style="display:flex;gap:8px;margin-top:10px">
-        <input id="commentInput" class="form-control" style="margin-bottom:0" placeholder="اكتب تعليقاً..." />
-        <button class="btn-primary" onclick="submitComment()">إرسال</button>
-      </div>
+  <!-- نافذة إنشاء قناة بأسلوب يوتيوب -->
+  <dialog id="channelModal">
+    <h3>إنشاء قناة جديدة</h3>
+    <input id="chName" placeholder="اسم القناة (مثال: جلسات نجوم FM)" />
+    <input id="chHandle" placeholder="@handle" />
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button onclick="closeModal('channelModal')">إغلاق</button>
+      <button class="primary" onclick="addChannel()">حفظ القناة</button>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Modal: إنشاء قناة جديدة -->
-  <div id="createChannelModal" class="modal-backdrop" onclick="if (event.target === this) closeModal('createChannelModal')">
-    <div class="modal-box">
-      <div class="section-head">
-        <h3><i class="fa-solid fa-tv" style="color:var(--accent-yellow)"></i> إنشاء قناة جديدة للربح</h3>
-        <button class="btn-outline" onclick="closeModal('createChannelModal')">إلغاء</button>
-      </div>
-      <input id="chName" class="form-control" placeholder="اسم القناة (مثال: استوديو مصطفى للموسيقى)" />
-      <select id="chCategory" class="form-control">
-        <option value="موسيقى وأغاني">موسيقى وأغاني</option>
-        <option value="راديو وبودكاست">راديو وبودكاست</option>
-        <option value="ترفيه وريلز">ترفيه وريلز</option>
-        <option value="تعليم وتقنية">تعليم وتقنية</option>
-      </select>
-      <textarea id="chDesc" class="form-control" rows="3" placeholder="وصف القناة والمحتوى الذي تقدمه..."></textarea>
-      <button class="btn-primary" onclick="createChannel()"><i class="fa-solid fa-check"></i> إنشاء القناة وتفعيل الربح</button>
+  <!-- نافذة عرض القناة / القصة -->
+  <dialog id="viewerModal">
+    <h3 id="viewerTitle">نافذة العرض</h3>
+    <p id="viewerBody" class="muted"></p>
+    <div style="display:flex;justify-content:flex-end;">
+      <button onclick="closeModal('viewerModal')">إغلاق</button>
     </div>
-  </div>
-
-  <!-- Modal: رفع فيديو / ريلز -->
-  <div id="uploadVideoModal" class="modal-backdrop" onclick="if (event.target === this) closeModal('uploadVideoModal')">
-    <div class="modal-box">
-      <div class="section-head">
-        <h3><i class="fa-solid fa-upload" style="color:var(--accent-cyan)"></i> نشر فيديو أو ريلز داخل القناة</h3>
-        <button class="btn-outline" onclick="closeModal('uploadVideoModal')">إلغاء</button>
-      </div>
-      <select id="vidChannel" class="form-control"></select>
-      <input id="vidTitle" class="form-control" placeholder="عنوان الفيديو أو الريلز" />
-      <select id="vidType" class="form-control">
-        <option value="ريلز">ريلز قصير (Reels)</option>
-        <option value="فيديو">فيديو قناة</option>
-      </select>
-      <textarea id="vidDesc" class="form-control" rows="2" placeholder="وصف مختصر للمقطع..."></textarea>
-      <button class="btn-primary" onclick="publishVideo()"><i class="fa-solid fa-rocket"></i> نشر الآن</button>
-    </div>
-  </div>
-
-  <!-- Modal: معلومات سريعة / ستوري -->
-  <div id="infoModal" class="modal-backdrop" onclick="if (event.target === this) closeModal('infoModal')">
-    <div class="modal-box">
-      <div class="section-head">
-        <h3 id="infoModalTitle">معلومات</h3>
-        <button class="btn-outline" onclick="closeModal('infoModal')">إغلاق</button>
-      </div>
-      <p id="infoModalBody" class="post-body"></p>
-    </div>
-  </div>
-
-  <!-- Sticky Bottom Player -->
-  <footer class="player">
-    <div class="now-playing">
-      <div class="np-art"><i class="fa-solid fa-radio"></i></div>
-      <div class="np-text">
-        <h4 id="npTitle">نجوم إف إم 100.6</h4>
-        <p id="npSubtitle">البث المباشر - القاهرة</p>
-      </div>
-    </div>
-
-    <div class="player-center">
-      <div class="controls">
-        <button title="السابق" onclick="switchView('radio')"><i class="fa-solid fa-backward-step"></i></button>
-        <button class="play-btn" title="تشغيل/إيقاف" onclick="togglePlay()">
-          <i id="playerPlayIcon" class="fa-solid fa-play"></i>
-        </button>
-        <button title="التالي" onclick="switchView('radio')"><i class="fa-solid fa-forward-step"></i></button>
-      </div>
-      <div class="wave-bar">
-        <span id="playerStatus">READY</span>
-        <div class="progress-track"><div class="progress-fill"></div></div>
-        <span>100.6</span>
-      </div>
-    </div>
-
-    <div class="player-extra">
-      <span class="hd-badge">HD</span>
-      <i class="fa-solid fa-volume-high"></i>
-    </div>
-  </footer>
+  </dialog>
 
   <script>
-    const defaultData = {
-      channels: [
-        { id: 'ch-1', name: 'نجوم إف إم 100.6 الرسمية', cat: 'راديو وبودكاست', desc: 'البث الرسمي، كواليس الاستوديو، وحوارات النجوم.', subs: 184200, views: 540200, color: 'linear-gradient(135deg, #e11d48, #7c3aed)', subscribed: true },
-        { id: 'ch-2', name: 'MyMusic هضبة ونجوم', cat: 'موسيقى وأغاني', desc: 'أحدث مختارات عمرو دياب وأغاني الصيف العربية.', subs: 42100, views: 128500, color: 'linear-gradient(135deg, #4f46e5, #e11d48)', subscribed: false }
+    const state = {
+      stories: [
+        { title: "كواليس 100.6", note: "بث مباشر وحصريات اليوم" },
+        { title: "موجة الطرب", note: "أحدث إصدارات My Music" }
       ],
       posts: [
-        { id: 'p-1', author: 'نجوم إف إم 100.6 الرسمية', channelId: 'ch-1', tag: 'إذاعة', time: 'منذ 15 دقيقة', text: 'البث المباشر يعمل الآن بجودة HD! اكتب في التعليقات اسم الأغنية التي تريد سماعها في فقرة أجمد 7 الساعة 7.', media: '', likes: 184, liked: false, views: 1240, comments: [{ user: 'أحمد', text: 'مختارات عمرو دياب لو سمحتم!' }] },
-        { id: 'p-2', author: 'MyMusic هضبة ونجوم', channelId: 'ch-2', tag: 'موسيقى', time: 'منذ ساعة', text: 'تفاعل اليوم مرتفع جداً! تم تفعيل نظام الربح المباشر من المشاهدات لجميع القنوات الجديدة داخل الموقع.', media: '', likes: 96, liked: false, views: 830, comments: [] }
+        { type: "منشور صفحة", text: "أهلاً بكم في النسخة الجديدة من My Music & Nogoum FM 100.6 بنظام النوافذ." },
+        { type: "ريلز", text: "مقتطف سريع من استوديو النجوم مع تعديل ذكي للعناوين." }
       ],
-      reels: [
-        { id: 'r-1', title: 'كواليس عيش صباحك 100.6', channel: 'نجوم إف إم 100.6 الرسمية', desc: 'لقطات حصرية من داخل الاستوديو في القاهرة.', views: 14200, likes: 910 },
-        { id: 'r-2', title: 'أفضل لحظات عمرو دياب', channel: 'MyMusic هضبة ونجوم', desc: 'مقتطفات سريعة من حفلات الصيف.', views: 8900, likes: 640 }
+      channels: [
+        { name: "Nogoum FM Official", handle: "@nogoumfm", desc: "البث الرئيسي والحوارات" },
+        { name: "My Music Sessions", handle: "@mymusic", desc: "قوائم التشغيل والريمكسات" }
       ]
     };
 
-    let state = JSON.parse(localStorage.getItem('mymusic_social_v2') || 'null') || defaultData;
-    let isPlaying = false;
-    let activePostId = null;
-    let activeFilter = 'الكل';
+    function showTab(tab) {
+      document.getElementById("tab-social").classList.toggle("hidden", tab !== "social");
+      document.getElementById("tab-channels").classList.toggle("hidden", tab !== "channels");
+    }
+    function openModal(id) { document.getElementById(id).showModal(); }
+    function closeModal(id) { document.getElementById(id).close(); }
 
-    function saveState() {
-      localStorage.setItem('mymusic_social_v2', JSON.stringify(state));
+    function render() {
+      document.getElementById("storiesList").innerHTML = state.stories.map(s =>
+        `<div class="story" onclick="openViewer('${s.title}','${s.note}')"><strong>${s.title}</strong><span class="muted">${s.note}</span></div>`
+      ).join("");
+
+      document.getElementById("feedList").innerHTML = state.posts.map(p =>
+        `<div class="feed-item"><span class="badge">${p.type}</span><p>${p.text}</p></div>`
+      ).join("");
+
+      document.getElementById("channelsList").innerHTML = state.channels.map(c =>
+        `<div class="card"><div class="ch-thumb">${c.name}</div><p class="muted">${c.handle} — ${c.desc}</p><button onclick="openViewer('${c.name}','${c.desc}')">فتح نافذة القناة</button></div>`
+      ).join("");
     }
 
-    function switchView(view) {
-      document.querySelectorAll('.view-section').forEach((s) => s.classList.remove('active'));
-      const target = document.getElementById('view-' + view);
-      if (target) target.classList.add('active');
+    function openViewer(title, body) {
+      document.getElementById("viewerTitle").textContent = title;
+      document.getElementById("viewerBody").textContent = body;
+      openModal("viewerModal");
+    }
 
-      document.querySelectorAll('.nav-links button').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.view === view);
+    function addItem() {
+      const type = document.getElementById("postType").value;
+      const text = document.getElementById("postText").value.trim();
+      if (!text) return;
+      if (type === "story") state.stories.unshift({ title: text.slice(0, 24), note: text });
+      else state.posts.unshift({ type: type === "reel" ? "ريلز" : "منشور صفحة", text });
+      document.getElementById("postText").value = "";
+      closeModal("composerModal");
+      render();
+    }
+
+    function addChannel() {
+      const name = document.getElementById("chName").value.trim();
+      const handle = document.getElementById("chHandle").value.trim() || "@channel";
+      if (!name) return;
+      state.channels.unshift({ name, handle, desc: "قناة منشأة داخل المنصة" });
+      document.getElementById("chName").value = "";
+      document.getElementById("chHandle").value = "";
+      closeModal("channelModal");
+      render();
+    }
+
+    async function runAI() {
+      const prompt = document.getElementById("aiInput").value.trim();
+      const mode = document.getElementById("aiMode").value;
+      if (!prompt) return;
+      const res = await fetch("/api/ai-assist", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ prompt, mode })
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      renderAll();
+      const data = await res.json();
+      document.getElementById("aiResult").textContent = data.suggestion || "تعذر التوليد";
+      document.getElementById("postText").value = data.suggestion || "";
     }
 
-    function togglePlay() {
-      const audio = document.getElementById('radioAudio');
-      if (!audio.src) {
-        audio.src = 'https://ice1.somafm.com/groovesalad-128-mp3';
-      }
-      isPlaying = !isPlaying;
-      if (isPlaying) {
-        audio.play().catch(() => {});
-      } else {
-        audio.pause();
-      }
-      const cls = isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
-      document.getElementById('playerPlayIcon').className = cls;
-      document.getElementById('heroPlayIcon').className = cls;
-      document.getElementById('heroPlayLabel').textContent = isPlaying ? 'إيقاف البث' : 'تشغيل البث';
-      document.getElementById('playerStatus').textContent = isPlaying ? 'LIVE' : 'PAUSED';
-      document.getElementById('heroDisc').classList.toggle('fa-spin', isPlaying);
-    }
-
-    function selectTrack(title, subtitle, streamUrl, btn) {
-      document.getElementById('npTitle').textContent = title;
-      document.getElementById('npSubtitle').textContent = subtitle;
-      const audio = document.getElementById('radioAudio');
-      if (streamUrl) audio.src = streamUrl;
-      if (btn) {
-        document.querySelectorAll('#stationsList button').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-      }
-      isPlaying = false;
-      togglePlay();
-    }
-
-    function togglePlayer() {
-      document.body.classList.toggle('hide-player');
-    }
-
-    function openModal(id) {
-      document.body.classList.add('hide-player');
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeModal(id) {
+    render();
+  </script>
+</body>
+</html>
