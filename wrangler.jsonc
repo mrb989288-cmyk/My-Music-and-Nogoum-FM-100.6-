@@ -1,12 +1,19 @@
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "my-music-and-nogoum-fm-100-6",
   "main": "src/index.js",
   "compatibility_date": "2026-12-26",
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "mymusic-fm-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
-    }
-  ]
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "APP_NAME": "My Music & Nogoum FM 100.6",
+    "THEME_MODE": "dark"
+  }
 }
