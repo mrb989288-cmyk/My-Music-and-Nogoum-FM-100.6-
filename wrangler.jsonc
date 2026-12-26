@@ -1,0 +1,12 @@
+{
+  "name": "my-music-and-nogoum-fm-100-6",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-26",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mymusic-fm-db",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+    }
+  ]
+}
