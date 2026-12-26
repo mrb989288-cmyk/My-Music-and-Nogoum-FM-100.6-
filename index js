@@ -1,0 +1,84 @@
+const HTML = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ماي ميوزيك ونجوم إف إم 100.6</title>
+<style>
+body{margin:0;background:#062253;color:#fff;font:15px system-ui,Tahoma}
+header,nav,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+header{padding:12px;background:#0a3a85}nav a{color:#fff}
+main{max-width:760px;margin:auto;padding:12px}
+.card{background:#0d448f;border:1px solid #3f74bd;border-radius:14px;padding:12px;margin:10px 0}
+.hero{background:#fff;color:#062253;text-align:center}
+button,input,select,textarea{font:inherit;padding:8px 12px;border-radius:9px;border:1px solid #3f74bd;background:#062253;color:#fff}
+textarea,dialog input{width:100%;box-sizing:border-box;margin:6px 0}
+.story{width:90px;height:130px;background:#1976d2}
+dialog{width:min(640px,92vw);background:#0a3575;color:#fff;border:1px solid #fff;border-radius:14px}
+video,audio{width:100%}p{white-space:pre-wrap}
+</style></head><body>
+<header><b>ماي ميوزيك × نجوم إف إم 100.6</b><nav id="nav"></nav></header>
+<main>
+<div class="card hero"><h2>جديد: صوتك على موجة 100.6</h2><p>اعمل صفحتك وقناتك، وانشر القصص والريلز والفيديوهات. (نموذج مقترح)</p><button onclick="tab('page')">ابدأ صفحتك</button> <button onclick="tab('channel')">ابدأ قناتك</button></div>
+<div class="card">البث المباشر<audio id="live" controls preload="none"></audio></div>
+<div class="row"><button onclick="tab('page')">التواصل الاجتماعي</button><button onclick="tab('channel')">القنوات</button><button onclick="newOwner()">+ إنشاء</button><button onclick="compose()">+ نشر</button></div>
+<div class="row card" id="stories"></div><div class="row" id="owners"></div><div id="feed"></div>
+</main>
+<dialog id="win"><button onclick="open=null;$('body').innerHTML='';win.close()">إغلاق</button><div id="body"></div></dialog>
+<script>
+const $=id=>document.getElementById(id), esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const KINDS={post:"منشور",story:"قصة",reel:"ريلز",video:"فيديو"}, files={};
+let S={owners:[{id:1,type:"page",name:"نجوم إف إم (تجريبي)"},{id:2,type:"channel",name:"جلسات ماي ميوزيك"}],items:[{id:3,owner:1,kind:"post",text:"أهلاً بيكم على موجة 100.6"},{id:4,owner:2,kind:"video",text:"أول فيديو على القناة"}]};
+try{S=JSON.parse(localStorage.getItem("mm2"))||S}catch{}
+let now="page", open=null;
+const sections={"البرامج":"shows/","المذيعين":"presenters/","جدول البرامج":"show-schedule/","الفيديوهات":"media/videos"};
+$("nav").innerHTML=Object.entries(sections).map(([n,p])=>\`<button onclick="section('\${n}','\${p}')">\${n}</button>\`).join("");
+function section(n,p){const u="https://www.nogoumfm.net/"+p;show(()=>$("body").innerHTML=\`<h3>\${n}</h3><iframe src="\${u}" title="\${n}" style="width:100%;height:65vh;border:0;background:#fff"></iframe><p>لو القسم ما ظهرش: <a style="color:#fff" href="\${u}" target="_blank" rel="noopener">افتحه من موقع نجوم إف إم</a></p>\`)}
+const item=id=>S.items.find(x=>x.id===id), owner=id=>S.owners.find(x=>x.id===id);
+function card(x){return \`<div class="card"><button onclick="page(\${x.owner})">\${esc(owner(x.owner).name)}</button> \${KINDS[x.kind]}<p>\${esc(x.text)}</p>\${files[x.id]?\`<video controls src="\${files[x.id]}"></video>\`:""}
+<div class="row"><button onclick="act(\${x.id},'likes')">إعجاب \${x.likes||0}</button><button onclick="view(\${x.id})">تعليقات \${(x.comments||[]).length}</button><button onclick="share(\${x.id})">مشاركة \${x.shares||0}</button><button onclick="view(\${x.id})">مشاهدات \${x.views||0}</button><button onclick="compose(\${x.id})">تعديل</button></div></div>\`}
+function draw(){
+ const mine=S.owners.filter(o=>o.type===now), ids=mine.map(o=>o.id), list=S.items.filter(x=>ids.includes(x.owner));
+ $("owners").innerHTML=mine.map(o=>\`<button onclick="page(\${o.id})">\${esc(o.name)}</button>\`).join("");
+ $("stories").innerHTML="القصص "+list.filter(x=>x.kind==="story").map(x=>\`<button class="story" onclick="view(\${x.id})">\${esc(x.text.slice(0,30))}</button>\`).join("");
+ $("feed").innerHTML=list.filter(x=>x.kind!=="story").map(card).join("");
+ try{localStorage.setItem("mm2",JSON.stringify(S))}catch{}
+}
+function refresh(){draw(); if(win.open&&open) open()}
+function show(f){open=f; f(); if(!win.open) win.showModal()}
+function tab(t){now=t;draw()}
+function page(id,kind){show(()=>{const o=owner(id);$("body").innerHTML=\`<h2>\${esc(o.name)}</h2><div class="row">\${["",...Object.keys(KINDS)].map(k=>\`<button onclick="page(\${id},'\${k}')">\${KINDS[k]||"الكل"}</button>\`).join("")}<button onclick="compose(null,\${id})">+ نشر</button></div>\`+S.items.filter(x=>x.owner===id&&(!kind||x.kind===kind)).map(card).join("")})}
+function view(id){item(id).views=(item(id).views||0)+1;draw();show(()=>{const x=item(id);$("body").innerHTML=card(x)+(x.comments||[]).map(c=>\`<p class="card">\${esc(c)}</p>\`).join("")+\`<input id="com" placeholder="اكتب تعليق"><button onclick="comment(\${id})">تعليق</button>\`})}
+function comment(id){const t=$("com").value.trim();if(!t)return;(item(id).comments??=[]).push(t);refresh()}
+function act(id,k){item(id)[k]=(item(id)[k]||0)+1;refresh()}
+async function share(id){const text=item(id).text;try{navigator.share?await navigator.share({text,url:location.href}):await navigator.clipboard.writeText(text+" "+location.href);act(id,"shares")}catch{}}
+function newOwner(){show(()=>$("body").innerHTML=\`<h3>\${now==="page"?"صفحة":"قناة"} جديدة</h3><input id="nm" placeholder="الاسم"><button onclick="addOwner()">إنشاء</button>\`)}
+function addOwner(){const name=$("nm").value.trim();if(!name)return;const id=Date.now();S.owners.push({id,type:now,name});draw();page(id)}
+function compose(id,ownerId){show(()=>{const x=id?item(id):{kind:"post",text:"",owner:ownerId};$("body").innerHTML=\`<select id="own">\${S.owners.map(o=>\`<option value="\${o.id}" \${o.id===x.owner?"selected":""}>\${esc(o.name)}</option>\`).join("")}</select> <select id="kind">\${Object.entries(KINDS).map(([k,v])=>\`<option value="\${k}" \${k===x.kind?"selected":""}>\${v}</option>\`).join("")}</select><textarea id="txt" rows="5" placeholder="اكتب هنا">\${esc(x.text)}</textarea><input id="vid" type="file" accept="video/*"><button onclick="ai()">تحسين بالذكاء الاصطناعي</button> <button onclick="save(\${id||0})">نشر</button><p id="msg"></p>\`})}
+async function ai(){const prompt=$("txt").value.trim();if(!prompt)return;const box=$("txt"),msg=$("msg");msg.textContent="جاري التحسين";try{const d=await(await fetch("/api/ai-assist",{method:"POST",body:JSON.stringify({prompt,mode:$("kind").value})})).json();if(!d.suggestion)throw 0;box.value=d.suggestion;msg.textContent=""}catch{msg.textContent="تعذر التحسين، حاول تاني"}}
+function save(id){const text=$("txt").value.trim(),f=$("vid").files[0];if(!text)return;const x=id?item(id):{id:Date.now()};Object.assign(x,{text,owner:+$("own").value,kind:$("kind").value});if(!id)S.items.unshift(x);if(f)files[x.id]=URL.createObjectURL(f);now=owner(x.owner).type;open=null;win.close();draw()}
+fetch("/api/config").then(r=>r.json()).then(c=>{if(c.stream)$("live").src=c.stream}).catch(()=>{});
+draw();
+</script></body></html>
+`;
+
+const json = (d, status = 200) => Response.json(d, { status, headers: { "cache-control": "no-store" } });
+
+export default {
+  async fetch(request, env) {
+    const { pathname } = new URL(request.url);
+    if (pathname === "/api/health") return json({ ok: true });
+    if (pathname === "/api/config") return json({ stream: env.STREAM_URL || "" });
+    if (pathname === "/api/ai-assist" && request.method === "POST") {
+      try {
+        const { prompt, mode } = await request.json();
+        if (!prompt) return json({ error: "empty" }, 400);
+        const out = await env.AI.run(env.AI_MODEL || "@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
+          messages: [
+            { role: "system", content: "اكتب بالعربية نصاً قصيراً جاهزاً للنشر من نوع: " + String(mode).slice(0, 30) },
+            { role: "user", content: String(prompt).slice(0, 1000) },
+          ],
+        });
+        return json({ suggestion: out.response });
+      } catch {
+        return json({ error: "ai_failed" }, 502);
+      }
+    }
+    return new Response(HTML, { headers: { "content-type": "text/html; charset=utf-8" } });
+  },
+};
